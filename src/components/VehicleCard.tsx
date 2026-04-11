@@ -147,6 +147,7 @@ export function VehicleCard({ vehicle, onSelect, index }: VehicleCardProps) {
       open={show360}
       onOpenChange={setShow360}
       vehicleName={vehicle.name}
+      vehicleId={vehicle.id}
       vehicleCategory={vehicle.category}
     />
   </>

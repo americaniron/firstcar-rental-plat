@@ -11,11 +11,13 @@ import {
   DialogDescription,
 } from './ui/dialog'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { get360Data } from '@/data/vehicle360Data'
 
 interface Vehicle360ViewerProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   vehicleName: string
+  vehicleId: string
   vehicleCategory: string
   frameCount?: number
 }
@@ -24,6 +26,7 @@ export function Vehicle360Viewer({
   open,
   onOpenChange,
   vehicleName,
+  vehicleId,
   vehicleCategory,
   frameCount = 36
 }: Vehicle360ViewerProps) {
@@ -31,67 +34,56 @@ export function Vehicle360Viewer({
   const [isDragging, setIsDragging] = useState(false)
   const [isAutoRotating, setIsAutoRotating] = useState(true)
   const [showInstructions, setShowInstructions] = useState(true)
+  const [imagesLoaded, setImagesLoaded] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const dragStartX = useRef(0)
   const lastFrame = useRef(0)
   const rotationX = useMotionValue(0)
   
   const { t } = useLanguage()
+  const vehicle360Data = get360Data(vehicleId)
 
-  const getFrameUrl = (frame: number) => {
-    const normalizedFrame = ((frame % frameCount) + frameCount) % frameCount
-    const frameNumber = String(normalizedFrame).padStart(3, '0')
-    return `https://images.unsplash.com/photo-${getVehiclePhotoId(vehicleCategory, normalizedFrame)}?w=1200&h=800&fit=crop&auto=format&q=80`
-  }
-
-  const getVehiclePhotoId = (category: string, frame: number) => {
-    const photoSets: Record<string, string[]> = {
-      luxury: [
-        '1617531653332-bd46c24f2068',
-        '1617531653505-e47e6e52b633',
-        '1617814076367-b759c7d7e738',
-        '1618843479313-40f8afb4b4d8'
-      ],
-      suv: [
-        '1519641471654-76ce0107ad1b',
-        '1606664515524-ed2f786a0f27',
-        '1609521263047-f8f205293f24',
-        '1533473359331-0135ef1b58bf'
-      ],
-      electric: [
-        '1560958089-2aae6e2ebb0d',
-        '1593941707882-a5bea08818c3',
-        '1617654557682-76baa6b84a4f',
-        '1617791160505-6f00504e3519'
-      ],
-      comfort: [
-        '1542362567-b07e54358753',
-        '1549317661-bd32c8ce0db2',
-        '1550355291-bbee04a92027',
-        '1583121274602-661e1efd9793'
-      ]
+  useEffect(() => {
+    if (open && vehicle360Data.frames.length > 0) {
+      const preloadImages = async () => {
+        const imagePromises = vehicle360Data.frames.map((src) => {
+          return new Promise((resolve, reject) => {
+            const img = new Image()
+            img.src = src
+            img.onload = resolve
+            img.onerror = reject
+          })
+        })
+        
+        try {
+          await Promise.all(imagePromises)
+          setImagesLoaded(true)
+        } catch (error) {
+          console.error('Error preloading 360 images:', error)
+          setImagesLoaded(true)
+        }
+      }
+      
+      preloadImages()
     }
-
-    const set = photoSets[category] || photoSets.luxury
-    const cycleIndex = Math.floor((frame / frameCount) * set.length) % set.length
-    return set[cycleIndex]
-  }
+  }, [open, vehicle360Data.frames])
 
   useEffect(() => {
     if (!open) {
       setCurrentFrame(0)
       setIsAutoRotating(true)
       setShowInstructions(true)
+      setImagesLoaded(false)
       return
     }
 
-    if (isAutoRotating && !isDragging) {
+    if (isAutoRotating && !isDragging && imagesLoaded) {
       const interval = setInterval(() => {
-        setCurrentFrame(prev => (prev + 1) % frameCount)
+        setCurrentFrame(prev => (prev + 1) % vehicle360Data.frameCount)
       }, 100)
       return () => clearInterval(interval)
     }
-  }, [open, isAutoRotating, isDragging, frameCount])
+  }, [open, isAutoRotating, isDragging, imagesLoaded, vehicle360Data.frameCount])
 
   useEffect(() => {
     if (showInstructions && open) {
@@ -117,7 +109,7 @@ export function Vehicle360Viewer({
     const sensitivity = 0.5
     const frameDelta = Math.floor(deltaX * sensitivity)
     
-    const newFrame = (lastFrame.current - frameDelta + frameCount * 10) % frameCount
+    const newFrame = (lastFrame.current - frameDelta + vehicle360Data.frameCount * 10) % vehicle360Data.frameCount
     setCurrentFrame(newFrame)
     rotationX.set(deltaX)
   }
@@ -151,7 +143,7 @@ export function Vehicle360Viewer({
                 </DialogDescription>
               </div>
               <Badge variant="secondary" className="text-sm px-3 py-1">
-                Frame {currentFrame + 1} / {frameCount}
+                Frame {currentFrame + 1} / {vehicle360Data.frameCount}
               </Badge>
             </div>
           </DialogHeader>
@@ -175,10 +167,20 @@ export function Vehicle360Viewer({
                 }}
                 transition={{ duration: 0.2 }}
               >
+                {!imagesLoaded && (
+                  <div className="w-full h-full flex items-center justify-center">
+                    <div className="text-center space-y-4">
+                      <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
+                      <p className="text-muted-foreground">Loading 360° View...</p>
+                    </div>
+                  </div>
+                )}
                 <img
-                  src={getFrameUrl(currentFrame)}
+                  src={vehicle360Data.frames[currentFrame]}
                   alt={`${vehicleName} interior - frame ${currentFrame}`}
-                  className="w-full h-full object-contain select-none pointer-events-none"
+                  className={`w-full h-full object-contain select-none pointer-events-none transition-opacity duration-200 ${
+                    imagesLoaded ? 'opacity-100' : 'opacity-0'
+                  }`}
                   draggable={false}
                   loading="eager"
                 />
@@ -204,7 +206,7 @@ export function Vehicle360Viewer({
 
               {isDragging && (
                 <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/60 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm font-medium">
-                  Rotating... {Math.round((currentFrame / frameCount) * 360)}°
+                  Rotating... {Math.round((currentFrame / vehicle360Data.frameCount) * 360)}°
                 </div>
               )}
             </div>
@@ -245,21 +247,20 @@ export function Vehicle360Viewer({
           </div>
 
           <div className="px-6 py-4 border-t bg-card/50 backdrop-blur-sm">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-6">
-                <div>
-                  <p className="text-sm text-muted-foreground">Interior Features</p>
-                  <div className="flex gap-2 mt-1">
-                    <Badge variant="outline">Premium Leather</Badge>
-                    <Badge variant="outline">Panoramic Roof</Badge>
-                    <Badge variant="outline">Climate Control</Badge>
-                  </div>
+            <div className="flex items-center justify-between flex-wrap gap-4">
+              <div>
+                <p className="text-sm text-muted-foreground mb-2">Interior Features</p>
+                <div className="flex gap-2 flex-wrap">
+                  {vehicle360Data.interiorFeatures.map((feature, index) => (
+                    <Badge key={index} variant="outline">{feature}</Badge>
+                  ))}
                 </div>
               </div>
               
               <Button
                 size="lg"
                 className="bg-accent hover:bg-accent/90 text-accent-foreground"
+                onClick={() => onOpenChange(false)}
               >
                 Book This Vehicle
               </Button>
