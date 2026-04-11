@@ -1,11 +1,28 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
-import { List, X, CarSimple, Phone, ChatCircle } from '@phosphor-icons/react'
+import { List, X, CarSimple, Phone, ChatCircle, GearSix } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 
-export function Navigation() {
+interface NavigationProps {
+  onAdminClick?: () => void
+}
+
+export function Navigation({ onAdminClick }: NavigationProps = {}) {
   const [isOpen, setIsOpen] = useState(false)
+  const [isOwner, setIsOwner] = useState(false)
+
+  useEffect(() => {
+    const checkUser = async () => {
+      try {
+        const user = await window.spark.user()
+        setIsOwner(user?.isOwner || false)
+      } catch (error) {
+        setIsOwner(false)
+      }
+    }
+    checkUser()
+  }, [])
 
   const menuItems = [
     { label: 'Fleet', href: '#fleet' },
@@ -45,6 +62,12 @@ export function Navigation() {
           </div>
 
           <div className="hidden md:flex items-center gap-3">
+            {isOwner && onAdminClick && (
+              <Button variant="ghost" size="sm" onClick={onAdminClick}>
+                <GearSix size={18} weight="bold" />
+                <span className="ml-2">Admin</span>
+              </Button>
+            )}
             <Button variant="ghost" size="sm">
               <Phone size={18} weight="bold" />
               <span className="ml-2">+1 234 567 890</span>

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { Toaster } from 'sonner'
 import { Navigation } from './components/Navigation'
 import { HeroSection } from './components/HeroSection'
@@ -7,6 +7,7 @@ import { ServicesSection } from './components/ServicesSection'
 import { TestimonialsSection } from './components/TestimonialsSection'
 import { ContactSection } from './components/ContactSection'
 import { Footer } from './components/Footer'
+import { AdminDashboard } from './components/admin/AdminDashboard'
 import { vehicles } from './data/vehicles'
 import { Vehicle, BookingFormData } from './types'
 import { Button } from './components/ui/button'
@@ -23,7 +24,7 @@ import { Input } from './components/ui/input'
 import { Label } from './components/ui/label'
 import { Separator } from './components/ui/separator'
 import { Badge } from './components/ui/badge'
-import { Check } from '@phosphor-icons/react'
+import { Check, GearSix } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import { toast } from 'sonner'
 
@@ -32,6 +33,8 @@ function App() {
   const [bookingFormData, setBookingFormData] = useState<BookingFormData | null>(null)
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null)
   const [bookingDialogOpen, setBookingDialogOpen] = useState(false)
+  const [showAdmin, setShowAdmin] = useState(false)
+  const [isOwner, setIsOwner] = useState(false)
   
   const [insurance, setInsurance] = useState(false)
   const [gps, setGps] = useState(false)
@@ -43,6 +46,22 @@ function App() {
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [licenseNumber, setLicenseNumber] = useState('')
+
+  useEffect(() => {
+    const checkUser = async () => {
+      try {
+        const user = await window.spark.user()
+        setIsOwner(user?.isOwner || false)
+      } catch (error) {
+        setIsOwner(false)
+      }
+    }
+    checkUser()
+  }, [])
+
+  if (showAdmin && isOwner) {
+    return <AdminDashboard onBackToSite={() => setShowAdmin(false)} />
+  }
 
   const handleSearch = (data: BookingFormData) => {
     setBookingFormData(data)
@@ -96,7 +115,7 @@ function App() {
   return (
     <div className="min-h-screen bg-background">
       <Toaster position="top-right" richColors />
-      <Navigation />
+      <Navigation onAdminClick={() => setShowAdmin(true)} />
       
       <HeroSection onSearch={handleSearch} />
 

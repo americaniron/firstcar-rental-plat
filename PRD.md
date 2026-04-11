@@ -190,3 +190,21 @@ Animations should feel like premium automotive engineering—smooth, purposeful,
   - Simplified booking flow with progress indicator
   - Touch-optimized tap targets (minimum 44px)
   - Reduced animation complexity for performance
+
+## Admin Dashboard Extension
+
+**Admin Dashboard for Fleet Management and Booking Analytics**
+- Functionality: Comprehensive admin interface for managing vehicles, viewing bookings, analytics, and fleet operations
+- Purpose: Provide fleet managers with real-time insights and control over inventory, bookings, and business metrics
+- Trigger: Authenticated admin users access dedicated /admin route
+- Progression: Login → Dashboard overview → Navigate to specific management sections → View analytics → Make updates → See real-time changes
+- Success criteria: Admins can monitor all key metrics, manage fleet, and process bookings efficiently in one interface
+
+**Dashboard Components:**
+- Real-time analytics cards (revenue, bookings, utilization, availability)
+- Interactive charts (revenue trends, booking patterns, vehicle performance)
+- Fleet management table (add/edit/delete vehicles, status updates, availability toggles)
+- Booking management system (view all bookings, filter/search, status management)
+- Calendar view for vehicle availability across entire fleet
+- Quick stats and KPI indicators
+- Admin-only access control using spark.user() API
