@@ -61,6 +61,19 @@ function App() {
 
   const fleetTitleY = useTransform(scrollYProgress, [0, 1], ["0px", "-30px"])
 
+  const filteredVehicles = useMemo(() => {
+    if (selectedCategory === 'all') return vehicles
+    return vehicles.filter(v => v.category === selectedCategory)
+  }, [selectedCategory])
+
+  const categories = useMemo(() => [
+    { value: 'all', label: t.fleet.allVehicles, count: vehicles.length },
+    { value: 'luxury', label: t.fleet.luxury, count: vehicles.filter(v => v.category === 'luxury').length },
+    { value: 'suv', label: t.fleet.suv, count: vehicles.filter(v => v.category === 'suv').length },
+    { value: 'electric', label: t.fleet.electric, count: vehicles.filter(v => v.category === 'electric').length },
+    { value: 'comfort', label: t.fleet.comfort, count: vehicles.filter(v => v.category === 'comfort').length },
+  ], [t])
+
   useEffect(() => {
     const checkUser = async () => {
       try {
@@ -108,19 +121,6 @@ function App() {
     setPhone('')
     setLicenseNumber('')
   }
-
-  const filteredVehicles = useMemo(() => {
-    if (selectedCategory === 'all') return vehicles
-    return vehicles.filter(v => v.category === selectedCategory)
-  }, [selectedCategory])
-
-  const categories = [
-    { value: 'all', label: t.fleet.allVehicles, count: vehicles.length },
-    { value: 'luxury', label: t.fleet.luxury, count: vehicles.filter(v => v.category === 'luxury').length },
-    { value: 'suv', label: t.fleet.suv, count: vehicles.filter(v => v.category === 'suv').length },
-    { value: 'electric', label: t.fleet.electric, count: vehicles.filter(v => v.category === 'electric').length },
-    { value: 'comfort', label: t.fleet.comfort, count: vehicles.filter(v => v.category === 'comfort').length },
-  ]
 
   if (showAdmin && isOwner) {
     return <AdminDashboard onBackToSite={() => setShowAdmin(false)} />
