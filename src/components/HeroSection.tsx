@@ -25,11 +25,21 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
   const contentOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => {
-        console.log('Video autoplay prevented')
-      })
+    const playVideo = async () => {
+      if (videoRef.current) {
+        try {
+          videoRef.current.muted = true
+          videoRef.current.defaultMuted = true
+          videoRef.current.volume = 0
+          await videoRef.current.play()
+          setIsVideoLoaded(true)
+        } catch (error) {
+          console.log('Video autoplay prevented:', error)
+        }
+      }
     }
+    
+    playVideo()
   }, [])
 
   return (
@@ -46,11 +56,21 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
           playsInline
           preload="auto"
           onLoadedData={() => setIsVideoLoaded(true)}
+          onCanPlay={() => {
+            if (videoRef.current) {
+              videoRef.current.play().catch(() => {})
+            }
+          }}
           className="absolute inset-0 w-full h-full object-cover"
           style={{ pointerEvents: 'none' }}
+          controls={false}
         >
           <source
-            src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
+            src="https://assets.mixkit.co/videos/preview/mixkit-luxury-car-driving-through-a-night-city-50549-large.mp4"
+            type="video/mp4"
+          />
+          <source
+            src="https://cdn.coverr.co/videos/coverr-driving-through-city-streets-2044/1080p.mp4"
             type="video/mp4"
           />
         </video>
