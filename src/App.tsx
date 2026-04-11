@@ -32,7 +32,6 @@ import { toast } from 'sonner'
 import { useLanguage } from './lib/i18n/LanguageContext'
 
 function App() {
-  const { t } = useLanguage()
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
   const [bookingFormData, setBookingFormData] = useState<BookingFormData | null>(null)
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null)
@@ -60,6 +59,8 @@ function App() {
   })
 
   const fleetTitleY = useTransform(scrollYProgress, [0, 1], ["0px", "-30px"])
+  
+  const { t } = useLanguage()
 
   const filteredVehicles = useMemo(() => {
     if (selectedCategory === 'all') return vehicles
