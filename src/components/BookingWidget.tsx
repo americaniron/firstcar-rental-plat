@@ -50,11 +50,12 @@ export function BookingWidget({ onSearch }: BookingWidgetProps) {
               <SelectValue placeholder="Select location" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="jfk">JFK Airport</SelectItem>
-              <SelectItem value="lax">LAX Airport</SelectItem>
-              <SelectItem value="ord">ORD Airport</SelectItem>
-              <SelectItem value="downtown">Downtown</SelectItem>
-              <SelectItem value="beach">Beach Area</SelectItem>
+              <SelectItem value="cairo-airport">Cairo International Airport</SelectItem>
+              <SelectItem value="maadi">Maadi</SelectItem>
+              <SelectItem value="zamalek">Zamalek</SelectItem>
+              <SelectItem value="downtown-cairo">Downtown Cairo</SelectItem>
+              <SelectItem value="heliopolis">Heliopolis</SelectItem>
+              <SelectItem value="new-cairo">New Cairo</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -69,11 +70,12 @@ export function BookingWidget({ onSearch }: BookingWidgetProps) {
               <SelectValue placeholder="Select location" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="jfk">JFK Airport</SelectItem>
-              <SelectItem value="lax">LAX Airport</SelectItem>
-              <SelectItem value="ord">ORD Airport</SelectItem>
-              <SelectItem value="downtown">Downtown</SelectItem>
-              <SelectItem value="beach">Beach Area</SelectItem>
+              <SelectItem value="cairo-airport">Cairo International Airport</SelectItem>
+              <SelectItem value="maadi">Maadi</SelectItem>
+              <SelectItem value="zamalek">Zamalek</SelectItem>
+              <SelectItem value="downtown-cairo">Downtown Cairo</SelectItem>
+              <SelectItem value="heliopolis">Heliopolis</SelectItem>
+              <SelectItem value="new-cairo">New Cairo</SelectItem>
             </SelectContent>
           </Select>
         </div>
