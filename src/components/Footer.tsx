@@ -1,4 +1,4 @@
-import { CarSimple, FacebookLogo, InstagramLogo, TwitterLogo, LinkedinLogo } from '@phosphor-icons/react'
+import { FacebookLogo, InstagramLogo, TwitterLogo, LinkedinLogo } from '@phosphor-icons/react'
 
 export function Footer() {
   return (
@@ -7,10 +7,11 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-white/20 flex items-center justify-center">
-                <CarSimple size={20} weight="bold" className="text-white" />
-              </div>
-              <span className="font-['Outfit'] text-xl font-bold">FirstCar</span>
+              <img 
+                src="https://firstcar-rental.com/logo.png" 
+                alt="FirstCar Rental Logo" 
+                className="h-12 w-auto object-contain"
+              />
             </div>
             <p className="text-sm text-primary-foreground/80 mb-4">
               Premium luxury car rentals for discerning travelers. Experience excellence on every journey.
