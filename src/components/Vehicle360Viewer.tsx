@@ -80,7 +80,7 @@ export function Vehicle360Viewer({
     if (isAutoRotating && !isDragging && imagesLoaded) {
       const interval = setInterval(() => {
         setCurrentFrame(prev => (prev + 1) % vehicle360Data.frameCount)
-      }, 100)
+      }, 150)
       return () => clearInterval(interval)
     }
   }, [open, isAutoRotating, isDragging, imagesLoaded, vehicle360Data.frameCount])
