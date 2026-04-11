@@ -31,15 +31,30 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
           videoRef.current.muted = true
           videoRef.current.defaultMuted = true
           videoRef.current.volume = 0
-          await videoRef.current.play()
-          setIsVideoLoaded(true)
+          videoRef.current.playsInline = true
+          videoRef.current.setAttribute('playsinline', '')
+          videoRef.current.setAttribute('webkit-playsinline', '')
+          
+          const playPromise = videoRef.current.play()
+          if (playPromise !== undefined) {
+            playPromise
+              .then(() => {
+                setIsVideoLoaded(true)
+              })
+              .catch((error) => {
+                console.log('Video autoplay prevented:', error)
+                setIsVideoLoaded(true)
+              })
+          }
         } catch (error) {
-          console.log('Video autoplay prevented:', error)
+          console.log('Video error:', error)
+          setIsVideoLoaded(true)
         }
       }
     }
     
-    playVideo()
+    const timer = setTimeout(playVideo, 100)
+    return () => clearTimeout(timer)
   }, [])
 
   return (
@@ -55,22 +70,33 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
           muted
           playsInline
           preload="auto"
-          onLoadedData={() => setIsVideoLoaded(true)}
+          webkit-playsinline="true"
+          x-webkit-airplay="allow"
+          onLoadedData={() => {
+            setIsVideoLoaded(true)
+            if (videoRef.current) {
+              videoRef.current.play().catch(() => {})
+            }
+          }}
           onCanPlay={() => {
+            if (videoRef.current) {
+              videoRef.current.play().catch(() => {})
+            }
+          }}
+          onLoadedMetadata={() => {
             if (videoRef.current) {
               videoRef.current.play().catch(() => {})
             }
           }}
           className="absolute inset-0 w-full h-full object-cover"
           style={{ pointerEvents: 'none' }}
-          controls={false}
         >
           <source
-            src="https://assets.mixkit.co/videos/preview/mixkit-luxury-car-driving-through-a-night-city-50549-large.mp4"
+            src="https://cdn.coverr.co/videos/coverr-driving-through-city-streets-at-night-9739/1080p.mp4"
             type="video/mp4"
           />
           <source
-            src="https://cdn.coverr.co/videos/coverr-driving-through-city-streets-2044/1080p.mp4"
+            src="https://player.vimeo.com/external/371433846.hd.mp4?s=c6c1b8e3e8e7e0e3e3e3e3e3e3e3e3e3e3e3e3e3&profile_id=175"
             type="video/mp4"
           />
         </video>
