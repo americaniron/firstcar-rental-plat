@@ -54,6 +54,13 @@ This is a full-featured rental platform with vehicle inventory management, multi
 - Progression: View hero image → Browse gallery → Read specs → Check availability → Customize booking → Checkout
 - Success criteria: Users spend 45+ seconds engaging with content; 40%+ click through to booking
 
+**Interactive 360° Vehicle Interior Viewer**
+- Functionality: Immersive 360-degree interior exploration with drag-to-rotate interaction, auto-rotation mode, and frame-by-frame navigation
+- Purpose: Allow users to virtually explore vehicle interiors from all angles, increasing engagement and confidence in booking decisions
+- Trigger: User clicks "360° View" button on vehicle card hover state
+- Progression: Open viewer modal → Auto-rotation starts → Drag to manually rotate → View interior features → Reset or close → Return to booking
+- Success criteria: Users interact with 360° viewer for 20+ seconds; 50%+ of viewers proceed to booking after exploration
+
 **Trust & Social Proof Section**
 - Functionality: Display customer testimonials, trust badges, statistics, and company credentials
 - Purpose: Build confidence for first-time users and justify premium positioning
@@ -148,6 +155,7 @@ Animations should feel like premium automotive engineering—smooth, purposeful,
   - Custom calendar with availability heat mapping
   - Branded loading states with car animation
   - Custom filter panel with smooth expand/collapse
+  - Interactive 360° vehicle interior viewer with drag-to-rotate functionality and auto-rotation mode
 
 - **States**: 
   - Buttons: Default (gradient background), Hover (elevated shadow + brightness), Active (pressed scale), Disabled (reduced opacity + no interaction)
@@ -172,6 +180,10 @@ Animations should feel like premium automotive engineering—smooth, purposeful,
   - ArrowRight for CTAs and navigation
   - Funnel for filters
   - MagnifyingGlass for search
+  - CubeTransparent for 360° interior viewer
+  - ArrowsOutCardinal for drag interaction hints
+  - ArrowClockwise for rotation controls
+  - Info for viewer instructions
 
 - **Spacing**: 
   - Section padding: py-24 (large screens), py-16 (tablet), py-12 (mobile)
