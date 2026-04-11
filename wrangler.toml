@@ -1,0 +1,5 @@
+name = "firstcar-rental-plat"
+compatibility_date = "2026-04-11"
+
+[pages]
+build_output_dir = "dist"
