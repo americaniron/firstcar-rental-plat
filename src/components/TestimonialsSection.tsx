@@ -18,28 +18,28 @@ export function TestimonialsSection() {
     {
       name: 'Ahmed Hassan',
       role: 'CEO, Cairo Tech Solutions',
-      avatar: 'https://i.pravatar.cc/150?img=12',
+      avatar: 'https://randomuser.me/api/portraits/men/52.jpg',
       content: 'Exceptional service from start to finish. The vehicle was immaculate and the booking process was seamless. FirstCar has become our go-to for all corporate travel in Cairo.',
       rating: 5
     },
     {
       name: 'Fatima El-Sayed',
       role: 'Marketing Director, Nile Ventures',
-      avatar: 'https://i.pravatar.cc/150?img=5',
+      avatar: 'https://randomuser.me/api/portraits/women/65.jpg',
       content: 'Premium quality vehicles and outstanding customer support. The chauffeur service from Cairo Airport to Maadi exceeded all expectations. Highly recommend for business travel.',
       rating: 5
     },
     {
       name: 'Omar Khalil',
       role: 'Travel Influencer',
-      avatar: 'https://i.pravatar.cc/150?img=33',
+      avatar: 'https://randomuser.me/api/portraits/men/43.jpg',
       content: 'Rented a Mercedes S-Class for exploring Cairo and the pyramids. The car was perfect, and the entire process was incredibly smooth. Will definitely use again for my Egypt trips!',
       rating: 5
     },
     {
       name: 'Layla Mansour',
       role: 'Investment Banker, MENA Capital',
-      avatar: 'https://i.pravatar.cc/150?img=45',
+      avatar: 'https://randomuser.me/api/portraits/women/72.jpg',
       content: 'The level of professionalism and attention to detail is remarkable. Airport pickup at Cairo International was flawless, and the BMW 7-Series was pristine. Best rental experience in Egypt.',
       rating: 5
     }
