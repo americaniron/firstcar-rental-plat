@@ -44,15 +44,13 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
           loop
           muted
           playsInline
+          preload="auto"
           onLoadedData={() => setIsVideoLoaded(true)}
           className="absolute inset-0 w-full h-full object-cover"
+          style={{ pointerEvents: 'none' }}
         >
           <source
-            src="https://cdn.coverr.co/videos/coverr-luxury-sports-car-driving-on-highway-7297/1080p.mp4"
-            type="video/mp4"
-          />
-          <source
-            src="https://cdn.coverr.co/videos/coverr-driving-a-car-on-the-highway-5092/1080p.mp4"
+            src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4"
             type="video/mp4"
           />
         </video>
