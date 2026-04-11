@@ -18,8 +18,8 @@ export function VehicleCard({ vehicle, onSelect, index }: VehicleCardProps) {
   const [show360, setShow360] = useState(false)
 
   return (
-    <TooltipProvider>
-      <>
+    <>
+      <TooltipProvider>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
