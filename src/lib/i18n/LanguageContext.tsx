@@ -12,11 +12,15 @@ type LanguageContextType = {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useKV<Language>('app-language', 'en')
+  const [language, setLanguageValue] = useKV<Language>('app-language', 'en')
   
   const currentLanguage = language || 'en'
   const isRTL = currentLanguage === 'ar'
   const t = translations[currentLanguage]
+  
+  const setLanguage = (lang: Language) => {
+    setLanguageValue(lang)
+  }
   
   return (
     <LanguageContext.Provider value={{ language: currentLanguage, setLanguage, t, isRTL }}>
