@@ -196,3 +196,16 @@ video {
 body {
   scroll-behavior: smooth;
 }
+
+.logo-3d {
+  transition: all 0.3s ease;
+}
+
+.logo-3d:hover {
+  transform: translateZ(30px) rotateY(-8deg) scale(1.05) !important;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.4)) drop-shadow(0 6px 12px rgba(255, 140, 0, 0.3)) !important;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}

@@ -56,14 +56,19 @@ export function Navigation({ onAdminClick, onCustomerPortalClick }: NavigationPr
           scrolled ? 'h-16' : 'h-20'
         }`}>
           <motion.div 
-            className="flex items-center gap-3"
+            className="flex items-center gap-3 perspective-[1000px]"
             whileHover={{ scale: 1.05 }}
             transition={{ type: "spring", stiffness: 300 }}
           >
             <img 
               src="https://firstcar-rental.com/logo.png" 
               alt="FirstCar Rental Logo" 
-              className={`transition-all ${scrolled ? 'h-10' : 'h-12'}`}
+              className={`transition-all logo-3d ${scrolled ? 'h-16' : 'h-20'}`}
+              style={{
+                filter: 'drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3)) drop-shadow(0 4px 8px rgba(255, 140, 0, 0.2))',
+                transform: 'translateZ(20px) rotateY(-5deg)',
+                transformStyle: 'preserve-3d'
+              }}
             />
           </motion.div>
 
@@ -122,7 +127,12 @@ export function Navigation({ onAdminClick, onCustomerPortalClick }: NavigationPr
                 <img 
                   src="https://firstcar-rental.com/logo.png" 
                   alt="FirstCar Rental Logo" 
-                  className="h-10"
+                  className="h-14 logo-3d"
+                  style={{
+                    filter: 'drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3)) drop-shadow(0 4px 8px rgba(255, 140, 0, 0.2))',
+                    transform: 'translateZ(20px) rotateY(-5deg)',
+                    transformStyle: 'preserve-3d'
+                  }}
                 />
                 <Button variant="ghost" size="sm" onClick={() => setIsOpen(false)}>
                   <X size={20} />
