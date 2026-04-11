@@ -3,6 +3,8 @@ import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { List, X, Phone, ChatCircle, GearSix, UserCircle } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
+import { useLanguage } from '@/lib/i18n/LanguageContext'
+import { LanguageSwitcher } from './LanguageSwitcher'
 
 interface NavigationProps {
   onAdminClick?: () => void
@@ -13,6 +15,7 @@ export function Navigation({ onAdminClick, onCustomerPortalClick }: NavigationPr
   const [isOpen, setIsOpen] = useState(false)
   const [isOwner, setIsOwner] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const { t } = useLanguage()
 
   useEffect(() => {
     const checkUser = async () => {
@@ -34,11 +37,11 @@ export function Navigation({ onAdminClick, onCustomerPortalClick }: NavigationPr
   }, [])
 
   const menuItems = [
-    { label: 'Fleet', href: '#fleet' },
-    { label: 'Services', href: '#services' },
-    { label: 'Locations', href: '#locations' },
-    { label: 'About', href: '#about' },
-    { label: 'Contact', href: '#contact' },
+    { label: t.nav.fleet, href: '#fleet' },
+    { label: t.nav.services, href: '#services' },
+    { label: t.nav.locations, href: '#locations' },
+    { label: t.nav.testimonials, href: '#testimonials' },
+    { label: t.nav.contact, href: '#contact' },
   ]
 
   return (
@@ -89,6 +92,7 @@ export function Navigation({ onAdminClick, onCustomerPortalClick }: NavigationPr
           </div>
 
           <div className="hidden md:flex items-center gap-3">
+            <LanguageSwitcher />
             {onCustomerPortalClick && (
               <Button 
                 variant="ghost" 
@@ -97,13 +101,13 @@ export function Navigation({ onAdminClick, onCustomerPortalClick }: NavigationPr
                 className={scrolled ? 'text-foreground' : 'text-white'}
               >
                 <UserCircle size={18} weight="bold" />
-                <span className="ml-2">My Account</span>
+                <span className="ml-2">{t.nav.customerPortal}</span>
               </Button>
             )}
             {isOwner && onAdminClick && (
               <Button variant="ghost" size="sm" onClick={onAdminClick}>
                 <GearSix size={18} weight="bold" />
-                <span className="ml-2">Admin</span>
+                <span className="ml-2">{t.nav.adminDashboard}</span>
               </Button>
             )}
             <Button variant="ghost" size="sm" className={scrolled ? 'text-foreground' : 'text-white'}>
@@ -140,6 +144,9 @@ export function Navigation({ onAdminClick, onCustomerPortalClick }: NavigationPr
               </div>
               
               <div className="flex flex-col gap-4">
+                <div className="mb-3">
+                  <LanguageSwitcher />
+                </div>
                 {menuItems.map((item) => (
                   <a
                     key={item.href}
@@ -161,7 +168,7 @@ export function Navigation({ onAdminClick, onCustomerPortalClick }: NavigationPr
                       }}
                     >
                       <UserCircle size={18} weight="bold" />
-                      <span className="ml-2">My Account</span>
+                      <span className="ml-2">{t.nav.customerPortal}</span>
                     </Button>
                   )}
                   <Button variant="outline" className="w-full justify-start">

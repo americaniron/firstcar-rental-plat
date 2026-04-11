@@ -29,8 +29,10 @@ import { Badge } from './components/ui/badge'
 import { Check, GearSix } from '@phosphor-icons/react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { toast } from 'sonner'
+import { useLanguage } from './lib/i18n/LanguageContext'
 
 function App() {
+  const { t } = useLanguage()
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
   const [bookingFormData, setBookingFormData] = useState<BookingFormData | null>(null)
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null)
@@ -74,7 +76,7 @@ function App() {
   const handleSearch = (data: BookingFormData) => {
     setBookingFormData(data)
     document.getElementById('fleet')?.scrollIntoView({ behavior: 'smooth' })
-    toast.success('Showing available vehicles for your dates')
+    toast.success(t.booking.showingVehicles)
   }
 
   const handleVehicleSelect = (vehicle: Vehicle) => {
@@ -93,7 +95,7 @@ function App() {
   }
 
   const handleBookingComplete = () => {
-    toast.success('Booking confirmed! Check your email for details.')
+    toast.success(t.booking.bookingConfirmed)
     setBookingDialogOpen(false)
     setSelectedVehicle(null)
     setInsurance(false)
@@ -113,11 +115,11 @@ function App() {
   }, [selectedCategory])
 
   const categories = [
-    { value: 'all', label: 'All Vehicles', count: vehicles.length },
-    { value: 'luxury', label: 'Luxury', count: vehicles.filter(v => v.category === 'luxury').length },
-    { value: 'suv', label: 'SUV', count: vehicles.filter(v => v.category === 'suv').length },
-    { value: 'electric', label: 'Electric', count: vehicles.filter(v => v.category === 'electric').length },
-    { value: 'comfort', label: 'Comfort', count: vehicles.filter(v => v.category === 'comfort').length },
+    { value: 'all', label: t.fleet.allVehicles, count: vehicles.length },
+    { value: 'luxury', label: t.fleet.luxury, count: vehicles.filter(v => v.category === 'luxury').length },
+    { value: 'suv', label: t.fleet.suv, count: vehicles.filter(v => v.category === 'suv').length },
+    { value: 'electric', label: t.fleet.electric, count: vehicles.filter(v => v.category === 'electric').length },
+    { value: 'comfort', label: t.fleet.comfort, count: vehicles.filter(v => v.category === 'comfort').length },
   ]
 
   if (showAdmin && isOwner) {
@@ -165,10 +167,10 @@ function App() {
               viewport={{ once: true }}
             >
               <h2 className="font-['Outfit'] text-4xl md:text-5xl font-bold text-foreground mb-4">
-                Our Premium Fleet
+                {t.fleet.title}
               </h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Discover our collection of meticulously maintained luxury vehicles
+                {t.fleet.subtitle}
               </p>
             </motion.div>
           </motion.div>
@@ -215,16 +217,16 @@ function App() {
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="font-['Outfit'] text-2xl">
-              Complete Your Booking
+              {t.booking.completeBooking}
             </DialogTitle>
             <DialogDescription>
-              {selectedVehicle?.name} - ${selectedVehicle?.price}/day
+              {selectedVehicle?.name} - ${selectedVehicle?.price}{t.fleet.perDay}
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-6">
             <div>
-              <h3 className="font-semibold text-lg mb-4">Add-Ons</h3>
+              <h3 className="font-semibold text-lg mb-4">{t.booking.addOns}</h3>
               <div className="space-y-3">
                 <div className="flex items-center justify-between p-3 border rounded-lg">
                   <div className="flex items-center gap-3">
@@ -234,11 +236,11 @@ function App() {
                       onCheckedChange={(checked) => setInsurance(checked as boolean)}
                     />
                     <Label htmlFor="insurance" className="cursor-pointer">
-                      <div className="font-medium">Premium Insurance</div>
-                      <div className="text-sm text-muted-foreground">Full coverage protection</div>
+                      <div className="font-medium">{t.booking.premiumInsurance}</div>
+                      <div className="text-sm text-muted-foreground">{t.booking.fullCoverage}</div>
                     </Label>
                   </div>
-                  <span className="font-semibold">+$25/day</span>
+                  <span className="font-semibold">+$25{t.fleet.perDay}</span>
                 </div>
 
                 <div className="flex items-center justify-between p-3 border rounded-lg">
@@ -249,11 +251,11 @@ function App() {
                       onCheckedChange={(checked) => setGps(checked as boolean)}
                     />
                     <Label htmlFor="gps" className="cursor-pointer">
-                      <div className="font-medium">GPS Navigation</div>
-                      <div className="text-sm text-muted-foreground">Real-time navigation system</div>
+                      <div className="font-medium">{t.booking.gpsNavigation}</div>
+                      <div className="text-sm text-muted-foreground">{t.booking.realTimeNav}</div>
                     </Label>
                   </div>
-                  <span className="font-semibold">+$15/day</span>
+                  <span className="font-semibold">+$15{t.fleet.perDay}</span>
                 </div>
 
                 <div className="flex items-center justify-between p-3 border rounded-lg">
@@ -264,11 +266,11 @@ function App() {
                       onCheckedChange={(checked) => setChildSeat(checked as boolean)}
                     />
                     <Label htmlFor="child-seat" className="cursor-pointer">
-                      <div className="font-medium">Child Seat</div>
-                      <div className="text-sm text-muted-foreground">Safety certified</div>
+                      <div className="font-medium">{t.booking.childSeat}</div>
+                      <div className="text-sm text-muted-foreground">{t.booking.safetyCertified}</div>
                     </Label>
                   </div>
-                  <span className="font-semibold">+$10/day</span>
+                  <span className="font-semibold">+$10{t.fleet.perDay}</span>
                 </div>
 
                 <div className="flex items-center justify-between p-3 border rounded-lg">
@@ -279,11 +281,11 @@ function App() {
                       onCheckedChange={(checked) => setAdditionalDriver(checked as boolean)}
                     />
                     <Label htmlFor="additional-driver" className="cursor-pointer">
-                      <div className="font-medium">Additional Driver</div>
-                      <div className="text-sm text-muted-foreground">Add second driver</div>
+                      <div className="font-medium">{t.booking.additionalDriver}</div>
+                      <div className="text-sm text-muted-foreground">{t.booking.addSecondDriver}</div>
                     </Label>
                   </div>
-                  <span className="font-semibold">+$20/day</span>
+                  <span className="font-semibold">+$20{t.fleet.perDay}</span>
                 </div>
               </div>
             </div>
@@ -291,10 +293,10 @@ function App() {
             <Separator />
 
             <div>
-              <h3 className="font-semibold text-lg mb-4">Driver Details</h3>
+              <h3 className="font-semibold text-lg mb-4">{t.booking.driverDetails}</h3>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="first-name">First Name</Label>
+                  <Label htmlFor="first-name">{t.booking.firstName}</Label>
                   <Input
                     id="first-name"
                     value={firstName}
@@ -303,7 +305,7 @@ function App() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="last-name">Last Name</Label>
+                  <Label htmlFor="last-name">{t.booking.lastName}</Label>
                   <Input
                     id="last-name"
                     value={lastName}
@@ -312,7 +314,7 @@ function App() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="booking-email">Email</Label>
+                  <Label htmlFor="booking-email">{t.booking.email}</Label>
                   <Input
                     id="booking-email"
                     type="email"
@@ -322,7 +324,7 @@ function App() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="phone-number">Phone</Label>
+                  <Label htmlFor="phone-number">{t.booking.phone}</Label>
                   <Input
                     id="phone-number"
                     value={phone}
@@ -331,7 +333,7 @@ function App() {
                   />
                 </div>
                 <div className="col-span-2">
-                  <Label htmlFor="license">License Number</Label>
+                  <Label htmlFor="license">{t.booking.licenseNumber}</Label>
                   <Input
                     id="license"
                     value={licenseNumber}
@@ -346,36 +348,36 @@ function App() {
 
             <div className="bg-muted/50 p-4 rounded-lg space-y-2">
               <div className="flex justify-between text-sm">
-                <span>Base Rate</span>
-                <span>${selectedVehicle?.price}/day</span>
+                <span>{t.booking.baseRate}</span>
+                <span>${selectedVehicle?.price}{t.fleet.perDay}</span>
               </div>
               {insurance && (
                 <div className="flex justify-between text-sm">
-                  <span>Insurance</span>
-                  <span>+$25/day</span>
+                  <span>{t.booking.insurance}</span>
+                  <span>+$25{t.fleet.perDay}</span>
                 </div>
               )}
               {gps && (
                 <div className="flex justify-between text-sm">
-                  <span>GPS</span>
-                  <span>+$15/day</span>
+                  <span>{t.booking.gps}</span>
+                  <span>+$15{t.fleet.perDay}</span>
                 </div>
               )}
               {childSeat && (
                 <div className="flex justify-between text-sm">
-                  <span>Child Seat</span>
-                  <span>+$10/day</span>
+                  <span>{t.booking.childSeat}</span>
+                  <span>+$10{t.fleet.perDay}</span>
                 </div>
               )}
               {additionalDriver && (
                 <div className="flex justify-between text-sm">
-                  <span>Additional Driver</span>
-                  <span>+$20/day</span>
+                  <span>{t.booking.additionalDriver}</span>
+                  <span>+$20{t.fleet.perDay}</span>
                 </div>
               )}
               <Separator />
               <div className="flex justify-between font-bold text-lg">
-                <span>Total per Day</span>
+                <span>{t.booking.total}</span>
                 <span className="text-primary">${calculateTotal()}</span>
               </div>
             </div>
@@ -386,7 +388,7 @@ function App() {
               onClick={handleBookingComplete}
             >
               <Check size={20} weight="bold" className="mr-2" />
-              Confirm Booking
+              {t.booking.confirmBooking}
             </Button>
           </div>
         </DialogContent>
