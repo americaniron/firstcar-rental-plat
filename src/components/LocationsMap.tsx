@@ -19,57 +19,57 @@ interface Location {
 const locations: Location[] = [
   {
     id: '1',
-    name: 'FirstCar Downtown Office',
-    address: '123 Main Street',
-    city: 'New York, NY 10001',
-    phone: '+1 (212) 555-0100',
-    email: 'downtown@firstcar-rental.com',
-    hours: 'Mon-Fri: 8AM-8PM, Sat-Sun: 9AM-6PM',
-    coordinates: { lat: 40.7128, lng: -74.0060 },
+    name: 'FirstCar Maadi Office',
+    address: 'Maadi',
+    city: 'Cairo, Egypt',
+    phone: '+2027556656',
+    email: 'info@firstcar-rental.com',
+    hours: '24/7 - Open Always',
+    coordinates: { lat: 29.9602, lng: 31.2569 },
     type: 'office'
   },
   {
     id: '2',
-    name: 'JFK Airport Rental',
-    address: 'JFK International Airport, Terminal 4',
-    city: 'Queens, NY 11430',
-    phone: '+1 (718) 555-0200',
-    email: 'jfk@firstcar-rental.com',
+    name: 'Cairo International Airport',
+    address: 'Cairo International Airport',
+    city: 'Cairo, Egypt',
+    phone: '+201116333555',
+    email: 'airport@firstcar-rental.com',
     hours: '24/7 - Open Always',
-    coordinates: { lat: 40.6413, lng: -73.7781 },
+    coordinates: { lat: 30.1127, lng: 31.4000 },
     type: 'rental'
   },
   {
     id: '3',
-    name: 'Manhattan Midtown Rental',
-    address: '456 Park Avenue',
-    city: 'New York, NY 10022',
-    phone: '+1 (212) 555-0300',
-    email: 'midtown@firstcar-rental.com',
-    hours: 'Mon-Sun: 7AM-10PM',
-    coordinates: { lat: 40.7589, lng: -73.9774 },
+    name: 'Downtown Cairo Rental',
+    address: 'Downtown Cairo',
+    city: 'Cairo, Egypt',
+    phone: '+2027556656',
+    email: 'downtown@firstcar-rental.com',
+    hours: '24/7 - Open Always',
+    coordinates: { lat: 30.0444, lng: 31.2357 },
     type: 'rental'
   },
   {
     id: '4',
-    name: 'Brooklyn Office',
-    address: '789 Atlantic Avenue',
-    city: 'Brooklyn, NY 11238',
-    phone: '+1 (718) 555-0400',
-    email: 'brooklyn@firstcar-rental.com',
-    hours: 'Mon-Fri: 8AM-7PM, Sat-Sun: 10AM-5PM',
-    coordinates: { lat: 40.6782, lng: -73.9442 },
+    name: 'Heliopolis Office',
+    address: 'Heliopolis',
+    city: 'Cairo, Egypt',
+    phone: '+201116333555',
+    email: 'heliopolis@firstcar-rental.com',
+    hours: 'Daily: 8AM-10PM',
+    coordinates: { lat: 30.0876, lng: 31.3421 },
     type: 'office'
   },
   {
     id: '5',
-    name: 'LaGuardia Airport Rental',
-    address: 'LaGuardia Airport, Terminal B',
-    city: 'Queens, NY 11371',
-    phone: '+1 (718) 555-0500',
-    email: 'lga@firstcar-rental.com',
-    hours: '24/7 - Open Always',
-    coordinates: { lat: 40.7769, lng: -73.8740 },
+    name: 'Zamalek Rental Location',
+    address: 'Zamalek',
+    city: 'Cairo, Egypt',
+    phone: '+2027556656',
+    email: 'zamalek@firstcar-rental.com',
+    hours: 'Daily: 7AM-11PM',
+    coordinates: { lat: 30.0626, lng: 31.2197 },
     type: 'rental'
   },
 ]
@@ -252,9 +252,9 @@ export function LocationsMap() {
                   style={{ border: 0 }}
                   loading="lazy"
                   allowFullScreen
-                  src={`https://www.openstreetmap.org/export/embed.html?bbox=-74.2,40.5,-73.7,40.9&layer=mapnik&marker=${
-                    selectedLocation?.coordinates.lat || 40.7128
-                  },${selectedLocation?.coordinates.lng || -74.0060}`}
+                  src={`https://www.openstreetmap.org/export/embed.html?bbox=31.1,29.9,31.5,30.2&layer=mapnik&marker=${
+                    selectedLocation?.coordinates.lat || 29.9602
+                  },${selectedLocation?.coordinates.lng || 31.2569}`}
                 ></iframe>
                 
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-white">

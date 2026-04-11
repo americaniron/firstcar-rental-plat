@@ -111,8 +111,9 @@ export function ContactSection() {
                   <Phone size={24} weight="bold" className="text-white" />
                 </div>
                 <h3 className="font-semibold text-foreground mb-2">Phone</h3>
-                <p className="text-muted-foreground">+1 (234) 567-8900</p>
-                <p className="text-sm text-muted-foreground mt-1">Mon-Fri 9am-6pm</p>
+                <p className="text-muted-foreground">+2027556656</p>
+                <p className="text-muted-foreground">+201116333555</p>
+                <p className="text-sm text-muted-foreground mt-1">24/7 Support</p>
               </Card>
             </motion.div>
 
@@ -127,7 +128,7 @@ export function ContactSection() {
                   <Envelope size={24} weight="bold" className="text-white" />
                 </div>
                 <h3 className="font-semibold text-foreground mb-2">Email</h3>
-                <p className="text-muted-foreground">support@firstcar.com</p>
+                <p className="text-muted-foreground">info@firstcar-rental.com</p>
                 <p className="text-sm text-muted-foreground mt-1">24/7 Support</p>
               </Card>
             </motion.div>
@@ -143,8 +144,8 @@ export function ContactSection() {
                   <MapPin size={24} weight="bold" className="text-white" />
                 </div>
                 <h3 className="font-semibold text-foreground mb-2">Office</h3>
-                <p className="text-muted-foreground">123 Luxury Drive</p>
-                <p className="text-muted-foreground">New York, NY 10001</p>
+                <p className="text-muted-foreground">Maadi, Cairo, Egypt</p>
+                <p className="text-sm text-muted-foreground mt-1">Visit us for the best deals</p>
               </Card>
             </motion.div>
 
@@ -157,7 +158,7 @@ export function ContactSection() {
               <Button
                 size="lg"
                 className="w-full bg-[#25D366] hover:bg-[#20BA5A] text-white"
-                onClick={() => window.open('https://wa.me/1234567890', '_blank')}
+                onClick={() => window.open('https://wa.me/201116333555', '_blank')}
               >
                 <WhatsappLogo size={20} weight="fill" className="mr-2" />
                 Chat on WhatsApp

@@ -3,7 +3,6 @@ import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { List, X, Phone, ChatCircle, GearSix, UserCircle } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
-import logoImage from '@/assets/images/logo.svg'
 
 interface NavigationProps {
   onAdminClick?: () => void
@@ -62,7 +61,7 @@ export function Navigation({ onAdminClick, onCustomerPortalClick }: NavigationPr
             transition={{ type: "spring", stiffness: 300 }}
           >
             <img 
-              src={logoImage} 
+              src="https://firstcar-rental.com/logo.png" 
               alt="FirstCar Rental Logo" 
               className={`transition-all ${scrolled ? 'h-10' : 'h-12'}`}
             />
@@ -104,7 +103,7 @@ export function Navigation({ onAdminClick, onCustomerPortalClick }: NavigationPr
             )}
             <Button variant="ghost" size="sm" className={scrolled ? 'text-foreground' : 'text-white'}>
               <Phone size={18} weight="bold" />
-              <span className="ml-2">+1 234 567 890</span>
+              <span className="ml-2">+2027556656</span>
             </Button>
             <Button size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground">
               <ChatCircle size={18} weight="bold" />
@@ -121,7 +120,7 @@ export function Navigation({ onAdminClick, onCustomerPortalClick }: NavigationPr
             <SheetContent side="right" className="w-[300px]">
               <div className="flex items-center justify-between mb-8">
                 <img 
-                  src={logoImage} 
+                  src="https://firstcar-rental.com/logo.png" 
                   alt="FirstCar Rental Logo" 
                   className="h-10"
                 />
@@ -157,7 +156,7 @@ export function Navigation({ onAdminClick, onCustomerPortalClick }: NavigationPr
                   )}
                   <Button variant="outline" className="w-full justify-start">
                     <Phone size={18} weight="bold" />
-                    <span className="ml-2">+1 234 567 890</span>
+                    <span className="ml-2">+2027556656</span>
                   </Button>
                   <Button className="w-full justify-start bg-accent hover:bg-accent/90 text-accent-foreground">
                     <ChatCircle size={18} weight="bold" />
