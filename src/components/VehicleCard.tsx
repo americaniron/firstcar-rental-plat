@@ -19,13 +19,12 @@ export function VehicleCard({ vehicle, onSelect, index }: VehicleCardProps) {
 
   return (
     <>
-      <TooltipProvider>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: index * 0.05 }}
-          whileHover={{ y: -8 }}
-        >
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: index * 0.05 }}
+        whileHover={{ y: -8 }}
+      >
           <Card className="overflow-hidden group hover:shadow-2xl transition-all duration-500 border-2 hover:border-accent/50 relative bg-card/50 backdrop-blur-sm">
             <div className="absolute top-4 left-4 right-4 z-10 flex items-start justify-between">
               {vehicle.premium && (
@@ -166,14 +165,13 @@ export function VehicleCard({ vehicle, onSelect, index }: VehicleCardProps) {
         </Card>
       </motion.div>
 
-        <Vehicle360Viewer
-          open={show360}
-          onOpenChange={setShow360}
-          vehicleName={vehicle.name}
-          vehicleId={vehicle.id}
-          vehicleCategory={vehicle.category}
-        />
-      </>
-    </TooltipProvider>
+      <Vehicle360Viewer
+        open={show360}
+        onOpenChange={setShow360}
+        vehicleName={vehicle.name}
+        vehicleId={vehicle.id}
+        vehicleCategory={vehicle.category}
+      />
+    </>
   )
 }
