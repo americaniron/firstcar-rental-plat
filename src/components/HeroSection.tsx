@@ -1,30 +1,119 @@
 import { Button } from '@/components/ui/button'
-import { ArrowRight, Lightning, Shield, Users } from '@phosphor-icons/react'
-import { motion } from 'framer-motion'
+import { ArrowRight, Lightning, Shield, Users, Play, Pause } from '@phosphor-icons/react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { BookingWidget } from './BookingWidget'
 import { BookingFormData } from '@/types'
+import { useState, useRef, useEffect } from 'react'
 
 interface HeroSectionProps {
   onSearch: (data: BookingFormData) => void
 }
 
 export function HeroSection({ onSearch }: HeroSectionProps) {
+  const [isVideoPlaying, setIsVideoPlaying] = useState(true)
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.play().catch(() => {
+        setIsVideoPlaying(false)
+      })
+    }
+  }, [])
+
+  const toggleVideo = () => {
+    if (videoRef.current) {
+      if (isVideoPlaying) {
+        videoRef.current.pause()
+      } else {
+        videoRef.current.play()
+      }
+      setIsVideoPlaying(!isVideoPlaying)
+    }
+  }
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div
-        className="absolute inset-0 z-0"
-        style={{
-          backgroundImage: 'url(https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920&q=80)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-primary/85 to-secondary/90" />
+      <div className="absolute inset-0 z-0">
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          onLoadedData={() => setIsVideoLoaded(true)}
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source
+            src="https://cdn.coverr.co/videos/coverr-luxury-sports-car-driving-on-highway-7297/1080p.mp4"
+            type="video/mp4"
+          />
+          <source
+            src="https://cdn.coverr.co/videos/coverr-driving-a-car-on-the-highway-5092/1080p.mp4"
+            type="video/mp4"
+          />
+        </video>
+        
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/80 via-primary/70 to-secondary/80" />
+        
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(114,190,203,0.15),transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(114,190,203,0.15),transparent_50%)]" />
       </div>
 
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <div className="absolute top-1/4 -left-20 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
+      <AnimatePresence>
+        {!isVideoLoaded && (
+          <motion.div
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="absolute inset-0 z-0"
+            style={{
+              backgroundImage: 'url(https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920&q=80)',
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+            }}
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/90 via-primary/80 to-secondary/85" />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <motion.button
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 1 }}
+        onClick={toggleVideo}
+        className="absolute top-24 right-8 z-20 w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center hover:bg-white/20 transition-all duration-300 group"
+        aria-label={isVideoPlaying ? 'Pause video' : 'Play video'}
+      >
+        {isVideoPlaying ? (
+          <Pause size={24} weight="fill" className="text-white group-hover:scale-110 transition-transform" />
+        ) : (
+          <Play size={24} weight="fill" className="text-white group-hover:scale-110 transition-transform" />
+        )}
+      </motion.button>
+
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5, duration: 2 }}
+          className="absolute top-1/4 -left-20 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-float"
+        />
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.7, duration: 2 }}
+          className="absolute bottom-1/4 -right-20 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-float"
+          style={{ animationDelay: '2s' }}
+        />
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.9, duration: 2 }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/10 rounded-full blur-3xl animate-float"
+          style={{ animationDelay: '4s' }}
+        />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 w-full">

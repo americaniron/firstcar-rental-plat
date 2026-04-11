@@ -11,6 +11,7 @@ interface NavigationProps {
 export function Navigation({ onAdminClick }: NavigationProps = {}) {
   const [isOpen, setIsOpen] = useState(false)
   const [isOwner, setIsOwner] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
     const checkUser = async () => {
@@ -22,6 +23,13 @@ export function Navigation({ onAdminClick }: NavigationProps = {}) {
       }
     }
     checkUser()
+
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50)
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   const menuItems = [
@@ -35,29 +43,47 @@ export function Navigation({ onAdminClick }: NavigationProps = {}) {
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className="fixed top-0 left-0 right-0 z-50 glass-effect border-b"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled 
+          ? 'bg-background/95 backdrop-blur-xl shadow-lg border-b border-border' 
+          : 'bg-white/10 backdrop-blur-sm border-b border-white/20'
+      }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+        <div className={`flex items-center justify-between transition-all duration-300 ${
+          scrolled ? 'h-16' : 'h-20'
+        }`}>
+          <motion.div 
+            className="flex items-center gap-3"
+            whileHover={{ scale: 1.05 }}
+            transition={{ type: "spring", stiffness: 300 }}
+          >
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg">
               <CarSimple size={24} weight="bold" className="text-white" />
             </div>
             <div>
-              <h1 className="font-['Outfit'] text-xl font-bold text-primary">FirstCar</h1>
-              <p className="text-[10px] text-muted-foreground font-medium tracking-wider uppercase">Premium Rentals</p>
+              <h1 className={`font-['Outfit'] font-bold transition-all ${
+                scrolled ? 'text-lg text-primary' : 'text-xl text-white'
+              }`}>FirstCar</h1>
+              <p className={`text-[10px] font-medium tracking-wider uppercase transition-all ${
+                scrolled ? 'text-muted-foreground' : 'text-white/80'
+              }`}>Premium Rentals</p>
             </div>
-          </div>
+          </motion.div>
 
           <div className="hidden md:flex items-center gap-8">
             {menuItems.map((item) => (
-              <a
+              <motion.a
                 key={item.href}
                 href={item.href}
-                className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors"
+                whileHover={{ y: -2 }}
+                className={`text-sm font-medium transition-colors relative group ${
+                  scrolled ? 'text-foreground/80 hover:text-primary' : 'text-white/90 hover:text-white'
+                }`}
               >
                 {item.label}
-              </a>
+                <span className={`absolute -bottom-1 left-0 w-0 h-0.5 bg-accent group-hover:w-full transition-all duration-300`} />
+              </motion.a>
             ))}
           </div>
 

@@ -36,17 +36,17 @@ export function BookingWidget({ onSearch }: BookingWidgetProps) {
     <motion.div
       initial={{ y: 50, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ delay: 0.2 }}
-      className="glass-effect rounded-2xl p-6 shadow-2xl"
+      transition={{ delay: 0.4, duration: 0.8, ease: "easeOut" }}
+      className="glass-card rounded-2xl p-8 shadow-2xl border-2 border-white/20"
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div className="space-y-2">
-          <label className="text-sm font-medium text-foreground/80 flex items-center gap-2">
-            <MapPin size={16} weight="bold" />
+          <label className="text-sm font-semibold text-white flex items-center gap-2">
+            <MapPin size={16} weight="bold" className="text-accent" />
             Pickup Location
           </label>
           <Select value={pickupLocation} onValueChange={setPickupLocation}>
-            <SelectTrigger id="pickup-location">
+            <SelectTrigger id="pickup-location" className="bg-white/90 border-white/30 h-12">
               <SelectValue placeholder="Select location" />
             </SelectTrigger>
             <SelectContent>
@@ -60,12 +60,12 @@ export function BookingWidget({ onSearch }: BookingWidgetProps) {
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium text-foreground/80 flex items-center gap-2">
-            <MapPin size={16} weight="bold" />
+          <label className="text-sm font-semibold text-white flex items-center gap-2">
+            <MapPin size={16} weight="bold" className="text-accent" />
             Dropoff Location
           </label>
           <Select value={dropoffLocation} onValueChange={setDropoffLocation}>
-            <SelectTrigger id="dropoff-location">
+            <SelectTrigger id="dropoff-location" className="bg-white/90 border-white/30 h-12">
               <SelectValue placeholder="Select location" />
             </SelectTrigger>
             <SelectContent>
@@ -79,15 +79,15 @@ export function BookingWidget({ onSearch }: BookingWidgetProps) {
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium text-foreground/80 flex items-center gap-2">
-            <CalendarIcon size={16} weight="bold" />
+          <label className="text-sm font-semibold text-white flex items-center gap-2">
+            <CalendarIcon size={16} weight="bold" className="text-accent" />
             Pickup Date
           </label>
           <Popover>
             <PopoverTrigger asChild>
               <Button
                 variant="outline"
-                className="w-full justify-start text-left font-normal"
+                className="w-full justify-start text-left font-normal bg-white/90 border-white/30 h-12 hover:bg-white"
               >
                 <CalendarIcon size={16} weight="bold" className="mr-2" />
                 {pickupDate ? format(pickupDate, 'PPP') : <span>Pick a date</span>}
@@ -105,8 +105,8 @@ export function BookingWidget({ onSearch }: BookingWidgetProps) {
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium text-foreground/80 flex items-center gap-2">
-            <Clock size={16} weight="bold" />
+          <label className="text-sm font-semibold text-white flex items-center gap-2">
+            <Clock size={16} weight="bold" className="text-accent" />
             Pickup Time
           </label>
           <Input
@@ -114,19 +114,20 @@ export function BookingWidget({ onSearch }: BookingWidgetProps) {
             type="time"
             value={pickupTime}
             onChange={(e) => setPickupTime(e.target.value)}
+            className="bg-white/90 border-white/30 h-12"
           />
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium text-foreground/80 flex items-center gap-2">
-            <CalendarIcon size={16} weight="bold" />
+          <label className="text-sm font-semibold text-white flex items-center gap-2">
+            <CalendarIcon size={16} weight="bold" className="text-accent" />
             Dropoff Date
           </label>
           <Popover>
             <PopoverTrigger asChild>
               <Button
                 variant="outline"
-                className="w-full justify-start text-left font-normal"
+                className="w-full justify-start text-left font-normal bg-white/90 border-white/30 h-12 hover:bg-white"
               >
                 <CalendarIcon size={16} weight="bold" className="mr-2" />
                 {dropoffDate ? format(dropoffDate, 'PPP') : <span>Pick a date</span>}
@@ -144,8 +145,8 @@ export function BookingWidget({ onSearch }: BookingWidgetProps) {
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-medium text-foreground/80 flex items-center gap-2">
-            <Clock size={16} weight="bold" />
+          <label className="text-sm font-semibold text-white flex items-center gap-2">
+            <Clock size={16} weight="bold" className="text-accent" />
             Dropoff Time
           </label>
           <Input
@@ -153,17 +154,23 @@ export function BookingWidget({ onSearch }: BookingWidgetProps) {
             type="time"
             value={dropoffTime}
             onChange={(e) => setDropoffTime(e.target.value)}
+            className="bg-white/90 border-white/30 h-12"
           />
         </div>
       </div>
 
-      <Button
-        size="lg"
-        onClick={handleSearch}
-        className="w-full mt-6 bg-accent hover:bg-accent/90 text-accent-foreground font-semibold text-base h-12"
+      <motion.div
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
       >
-        Search Available Vehicles
-      </Button>
+        <Button
+          size="lg"
+          onClick={handleSearch}
+          className="w-full mt-8 bg-gradient-to-r from-accent via-accent/90 to-accent hover:from-accent/90 hover:to-accent text-accent-foreground font-bold text-lg h-14 shadow-xl hover:shadow-2xl transition-all duration-300"
+        >
+          Search Available Vehicles
+        </Button>
+      </motion.div>
     </motion.div>
   )
 }

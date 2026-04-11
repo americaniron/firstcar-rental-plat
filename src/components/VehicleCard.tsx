@@ -17,23 +17,44 @@ export function VehicleCard({ vehicle, onSelect, index }: VehicleCardProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.05 }}
+      whileHover={{ y: -8 }}
     >
-      <Card className="overflow-hidden group hover:shadow-2xl transition-all duration-300 border-2 hover:border-accent/50 relative">
+      <Card className="overflow-hidden group hover:shadow-2xl transition-all duration-500 border-2 hover:border-accent/50 relative bg-card/50 backdrop-blur-sm">
         {vehicle.premium && (
-          <div className="absolute top-4 right-4 z-10">
-            <Badge className="bg-gradient-to-r from-accent to-primary text-white">
+          <motion.div
+            initial={{ x: 100 }}
+            animate={{ x: 0 }}
+            transition={{ delay: index * 0.05 + 0.2 }}
+            className="absolute top-4 right-4 z-10"
+          >
+            <Badge className="bg-gradient-to-r from-accent via-accent/80 to-primary text-white shadow-lg animate-pulse-glow">
+              <Lightning size={14} weight="fill" className="mr-1" />
               Premium
             </Badge>
-          </div>
+          </motion.div>
         )}
         
         <div className="aspect-[16/10] overflow-hidden bg-muted relative">
-          <img
+          <motion.img
+            whileHover={{ scale: 1.1 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
             src={vehicle.image}
             alt={vehicle.name}
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileHover={{ opacity: 1, y: 0 }}
+            className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300"
+          >
+            <div className="flex items-center gap-2">
+              <div className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-xs font-semibold text-primary">
+                Available Now
+              </div>
+            </div>
+          </motion.div>
         </div>
 
         <div className="p-6 space-y-4">
