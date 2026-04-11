@@ -71,14 +71,6 @@ function App() {
     checkUser()
   }, [])
 
-  if (showAdmin && isOwner) {
-    return <AdminDashboard onBackToSite={() => setShowAdmin(false)} />
-  }
-
-  if (showCustomerPortal) {
-    return <CustomerPortal onBack={() => setShowCustomerPortal(false)} />
-  }
-
   const handleSearch = (data: BookingFormData) => {
     setBookingFormData(data)
     document.getElementById('fleet')?.scrollIntoView({ behavior: 'smooth' })
@@ -127,6 +119,14 @@ function App() {
     { value: 'electric', label: 'Electric', count: vehicles.filter(v => v.category === 'electric').length },
     { value: 'comfort', label: 'Comfort', count: vehicles.filter(v => v.category === 'comfort').length },
   ]
+
+  if (showAdmin && isOwner) {
+    return <AdminDashboard onBackToSite={() => setShowAdmin(false)} />
+  }
+
+  if (showCustomerPortal) {
+    return <CustomerPortal onBack={() => setShowCustomerPortal(false)} />
+  }
 
   return (
     <div className="min-h-screen bg-background">
