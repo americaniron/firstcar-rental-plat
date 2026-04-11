@@ -1,14 +1,16 @@
 import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
-import { List, X, CarSimple, Phone, ChatCircle, GearSix } from '@phosphor-icons/react'
+import { List, X, Phone, ChatCircle, GearSix, UserCircle } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
+import logoImage from '@/assets/images/logo.svg'
 
 interface NavigationProps {
   onAdminClick?: () => void
+  onCustomerPortalClick?: () => void
 }
 
-export function Navigation({ onAdminClick }: NavigationProps = {}) {
+export function Navigation({ onAdminClick, onCustomerPortalClick }: NavigationProps = {}) {
   const [isOpen, setIsOpen] = useState(false)
   const [isOwner, setIsOwner] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -35,6 +37,7 @@ export function Navigation({ onAdminClick }: NavigationProps = {}) {
   const menuItems = [
     { label: 'Fleet', href: '#fleet' },
     { label: 'Services', href: '#services' },
+    { label: 'Locations', href: '#locations' },
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ]
@@ -58,17 +61,11 @@ export function Navigation({ onAdminClick }: NavigationProps = {}) {
             whileHover={{ scale: 1.05 }}
             transition={{ type: "spring", stiffness: 300 }}
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg">
-              <CarSimple size={24} weight="bold" className="text-white" />
-            </div>
-            <div>
-              <h1 className={`font-['Outfit'] font-bold transition-all ${
-                scrolled ? 'text-lg text-primary' : 'text-xl text-white'
-              }`}>FirstCar</h1>
-              <p className={`text-[10px] font-medium tracking-wider uppercase transition-all ${
-                scrolled ? 'text-muted-foreground' : 'text-white/80'
-              }`}>Premium Rentals</p>
-            </div>
+            <img 
+              src={logoImage} 
+              alt="FirstCar Rental Logo" 
+              className={`transition-all ${scrolled ? 'h-10' : 'h-12'}`}
+            />
           </motion.div>
 
           <div className="hidden md:flex items-center gap-8">
@@ -88,13 +85,24 @@ export function Navigation({ onAdminClick }: NavigationProps = {}) {
           </div>
 
           <div className="hidden md:flex items-center gap-3">
+            {onCustomerPortalClick && (
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={onCustomerPortalClick}
+                className={scrolled ? 'text-foreground' : 'text-white'}
+              >
+                <UserCircle size={18} weight="bold" />
+                <span className="ml-2">My Account</span>
+              </Button>
+            )}
             {isOwner && onAdminClick && (
               <Button variant="ghost" size="sm" onClick={onAdminClick}>
                 <GearSix size={18} weight="bold" />
                 <span className="ml-2">Admin</span>
               </Button>
             )}
-            <Button variant="ghost" size="sm">
+            <Button variant="ghost" size="sm" className={scrolled ? 'text-foreground' : 'text-white'}>
               <Phone size={18} weight="bold" />
               <span className="ml-2">+1 234 567 890</span>
             </Button>
@@ -106,18 +114,17 @@ export function Navigation({ onAdminClick }: NavigationProps = {}) {
 
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="sm">
+              <Button variant="ghost" size="sm" className={scrolled ? 'text-foreground' : 'text-white'}>
                 <List size={24} weight="bold" />
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px]">
               <div className="flex items-center justify-between mb-8">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                    <CarSimple size={20} weight="bold" className="text-white" />
-                  </div>
-                  <span className="font-['Outfit'] text-lg font-bold text-primary">FirstCar</span>
-                </div>
+                <img 
+                  src={logoImage} 
+                  alt="FirstCar Rental Logo" 
+                  className="h-10"
+                />
                 <Button variant="ghost" size="sm" onClick={() => setIsOpen(false)}>
                   <X size={20} />
                 </Button>
@@ -135,6 +142,19 @@ export function Navigation({ onAdminClick }: NavigationProps = {}) {
                   </a>
                 ))}
                 <div className="pt-4 border-t flex flex-col gap-3">
+                  {onCustomerPortalClick && (
+                    <Button 
+                      variant="outline" 
+                      className="w-full justify-start"
+                      onClick={() => {
+                        onCustomerPortalClick()
+                        setIsOpen(false)
+                      }}
+                    >
+                      <UserCircle size={18} weight="bold" />
+                      <span className="ml-2">My Account</span>
+                    </Button>
+                  )}
                   <Button variant="outline" className="w-full justify-start">
                     <Phone size={18} weight="bold" />
                     <span className="ml-2">+1 234 567 890</span>

@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { ArrowRight, Lightning, Shield, Users, Play, Pause } from '@phosphor-icons/react'
+import { ArrowRight, Lightning, Shield, Users } from '@phosphor-icons/react'
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { BookingWidget } from './BookingWidget'
 import { BookingFormData } from '@/types'
@@ -10,7 +10,6 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onSearch }: HeroSectionProps) {
-  const [isVideoPlaying, setIsVideoPlaying] = useState(true)
   const [isVideoLoaded, setIsVideoLoaded] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
   const sectionRef = useRef<HTMLElement>(null)
@@ -28,21 +27,10 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
   useEffect(() => {
     if (videoRef.current) {
       videoRef.current.play().catch(() => {
-        setIsVideoPlaying(false)
+        console.log('Video autoplay prevented')
       })
     }
   }, [])
-
-  const toggleVideo = () => {
-    if (videoRef.current) {
-      if (isVideoPlaying) {
-        videoRef.current.pause()
-      } else {
-        videoRef.current.play()
-      }
-      setIsVideoPlaying(!isVideoPlaying)
-    }
-  }
 
   return (
     <section ref={sectionRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -74,8 +62,8 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
           style={{ opacity: overlayOpacity }}
         />
         
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(114,190,203,0.15),transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(114,190,203,0.15),transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(255,107,0,0.15),transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(255,107,0,0.15),transparent_50%)]" />
       </motion.div>
 
       <AnimatePresence>
@@ -94,21 +82,6 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
           </motion.div>
         )}
       </AnimatePresence>
-
-      <motion.button
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 1 }}
-        onClick={toggleVideo}
-        className="absolute top-24 right-8 z-20 w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center hover:bg-white/20 transition-all duration-300 group"
-        aria-label={isVideoPlaying ? 'Pause video' : 'Play video'}
-      >
-        {isVideoPlaying ? (
-          <Pause size={24} weight="fill" className="text-white group-hover:scale-110 transition-transform" />
-        ) : (
-          <Play size={24} weight="fill" className="text-white group-hover:scale-110 transition-transform" />
-        )}
-      </motion.button>
 
       <motion.div 
         className="absolute inset-0 z-0 overflow-hidden pointer-events-none"

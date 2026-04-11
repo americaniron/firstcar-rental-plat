@@ -7,7 +7,9 @@ import { ServicesSection } from './components/ServicesSection'
 import { TestimonialsSection } from './components/TestimonialsSection'
 import { ContactSection } from './components/ContactSection'
 import { Footer } from './components/Footer'
+import { LocationsMap } from './components/LocationsMap'
 import { AdminDashboard } from './components/admin/AdminDashboard'
+import { CustomerPortal } from './components/CustomerPortal'
 import { vehicles } from './data/vehicles'
 import { Vehicle, BookingFormData } from './types'
 import { Button } from './components/ui/button'
@@ -34,6 +36,7 @@ function App() {
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null)
   const [bookingDialogOpen, setBookingDialogOpen] = useState(false)
   const [showAdmin, setShowAdmin] = useState(false)
+  const [showCustomerPortal, setShowCustomerPortal] = useState(false)
   const [isOwner, setIsOwner] = useState(false)
   
   const fleetSectionRef = useRef<HTMLElement>(null)
@@ -70,6 +73,10 @@ function App() {
 
   if (showAdmin && isOwner) {
     return <AdminDashboard onBackToSite={() => setShowAdmin(false)} />
+  }
+
+  if (showCustomerPortal) {
+    return <CustomerPortal onBack={() => setShowCustomerPortal(false)} />
   }
 
   const handleSearch = (data: BookingFormData) => {
@@ -124,7 +131,10 @@ function App() {
   return (
     <div className="min-h-screen bg-background">
       <Toaster position="top-right" richColors />
-      <Navigation onAdminClick={() => setShowAdmin(true)} />
+      <Navigation 
+        onAdminClick={() => setShowAdmin(true)} 
+        onCustomerPortalClick={() => setShowCustomerPortal(true)}
+      />
       
       <HeroSection onSearch={handleSearch} />
 
@@ -196,6 +206,7 @@ function App() {
       </section>
 
       <ServicesSection />
+      <LocationsMap />
       <TestimonialsSection />
       <ContactSection />
       <Footer />
