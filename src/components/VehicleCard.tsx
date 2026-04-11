@@ -41,36 +41,38 @@ export function VehicleCard({ vehicle, onSelect, index }: VehicleCardProps) {
               )}
               {!vehicle.premium && <div />}
               
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <motion.div
-                    initial={{ x: 100, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: index * 0.05 + 0.3 }}
-                  >
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        setShow360(true)
-                      }}
-                      className="rounded-full gap-1.5 bg-black/70 backdrop-blur-md hover:bg-black/90 text-white border-white/20 shadow-xl hover:scale-105 transition-all"
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <motion.div
+                      initial={{ x: 100, opacity: 0 }}
+                      animate={{ x: 0, opacity: 1 }}
+                      transition={{ delay: index * 0.05 + 0.3 }}
                     >
-                      <motion.div
-                        animate={{ rotateY: [0, 360] }}
-                        transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          setShow360(true)
+                        }}
+                        className="rounded-full gap-1.5 bg-black/70 backdrop-blur-md hover:bg-black/90 text-white border-white/20 shadow-xl hover:scale-105 transition-all"
                       >
-                        <CubeTransparent size={18} weight="bold" />
-                      </motion.div>
-                      <span className="font-semibold">360° View</span>
-                    </Button>
-                  </motion.div>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Explore the interior - drag to rotate!</p>
-                </TooltipContent>
-              </Tooltip>
+                        <motion.div
+                          animate={{ rotateY: [0, 360] }}
+                          transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                        >
+                          <CubeTransparent size={18} weight="bold" />
+                        </motion.div>
+                        <span className="font-semibold">360° View</span>
+                      </Button>
+                    </motion.div>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Explore the interior - drag to rotate!</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
             </div>
             
             <div className="aspect-[16/10] overflow-hidden bg-muted relative">
