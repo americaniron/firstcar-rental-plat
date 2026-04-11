@@ -125,19 +125,19 @@ function App() {
 
   if (showAdmin && isOwner) {
     return (
-      <>
+      <div className="min-h-screen bg-background">
         <Toaster position="top-right" richColors />
         <AdminDashboard onBackToSite={() => setShowAdmin(false)} />
-      </>
+      </div>
     )
   }
 
   if (showCustomerPortal) {
     return (
-      <>
+      <div className="min-h-screen bg-background">
         <Toaster position="top-right" richColors />
         <CustomerPortal onBack={() => setShowCustomerPortal(false)} />
-      </>
+      </div>
     )
   }
 
