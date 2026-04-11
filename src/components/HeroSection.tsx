@@ -28,33 +28,57 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
     const playVideo = async () => {
       if (videoRef.current) {
         try {
-          videoRef.current.muted = true
-          videoRef.current.defaultMuted = true
-          videoRef.current.volume = 0
-          videoRef.current.playsInline = true
-          videoRef.current.setAttribute('playsinline', '')
-          videoRef.current.setAttribute('webkit-playsinline', '')
+          const video = videoRef.current
+          video.muted = true
+          video.defaultMuted = true
+          video.volume = 0
+          video.playsInline = true
+          video.autoplay = true
+          video.loop = true
+          video.setAttribute('playsinline', 'true')
+          video.setAttribute('webkit-playsinline', 'true')
+          video.setAttribute('muted', 'true')
+          video.setAttribute('autoplay', 'true')
           
-          const playPromise = videoRef.current.play()
+          await video.load()
+          
+          const playPromise = video.play()
           if (playPromise !== undefined) {
-            playPromise
+            await playPromise
               .then(() => {
+                console.log('Video playing successfully')
                 setIsVideoLoaded(true)
               })
               .catch((error) => {
-                console.log('Video autoplay prevented:', error)
+                console.error('Video autoplay prevented:', error)
+                video.play().catch(e => console.error('Retry failed:', e))
                 setIsVideoLoaded(true)
               })
           }
         } catch (error) {
-          console.log('Video error:', error)
+          console.error('Video error:', error)
           setIsVideoLoaded(true)
         }
       }
     }
     
-    const timer = setTimeout(playVideo, 100)
-    return () => clearTimeout(timer)
+    if (videoRef.current) {
+      playVideo()
+    }
+    
+    const handleUserInteraction = () => {
+      if (videoRef.current && videoRef.current.paused) {
+        videoRef.current.play().catch(e => console.error('Play on interaction failed:', e))
+      }
+    }
+    
+    document.addEventListener('click', handleUserInteraction, { once: true })
+    document.addEventListener('touchstart', handleUserInteraction, { once: true })
+    
+    return () => {
+      document.removeEventListener('click', handleUserInteraction)
+      document.removeEventListener('touchstart', handleUserInteraction)
+    }
   }, [])
 
   return (
@@ -65,40 +89,52 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
       >
         <video
           ref={videoRef}
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ pointerEvents: 'none' }}
           autoPlay
           loop
           muted
           playsInline
           preload="auto"
-          webkit-playsinline="true"
-          x-webkit-airplay="allow"
+          disablePictureInPicture
+          controlsList="nodownload nofullscreen noremoteplayback"
           onLoadedData={() => {
             setIsVideoLoaded(true)
             if (videoRef.current) {
-              videoRef.current.play().catch(() => {})
+              videoRef.current.play().catch(e => console.error('Play on loadeddata:', e))
             }
           }}
           onCanPlay={() => {
-            if (videoRef.current) {
-              videoRef.current.play().catch(() => {})
+            if (videoRef.current && videoRef.current.paused) {
+              videoRef.current.play().catch(e => console.error('Play on canplay:', e))
+            }
+          }}
+          onCanPlayThrough={() => {
+            if (videoRef.current && videoRef.current.paused) {
+              videoRef.current.play().catch(e => console.error('Play on canplaythrough:', e))
             }
           }}
           onLoadedMetadata={() => {
             if (videoRef.current) {
+              videoRef.current.play().catch(e => console.error('Play on loadedmetadata:', e))
+            }
+          }}
+          onSuspend={(e) => {
+            console.log('Video suspended', e)
+            if (videoRef.current && videoRef.current.paused) {
               videoRef.current.play().catch(() => {})
             }
           }}
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ pointerEvents: 'none' }}
+          onStalled={(e) => {
+            console.log('Video stalled', e)
+          }}
+          onError={(e) => {
+            console.error('Video error event:', e)
+          }}
         >
-          <source
-            src="https://cdn.coverr.co/videos/coverr-driving-through-city-streets-at-night-9739/1080p.mp4"
-            type="video/mp4"
-          />
-          <source
-            src="https://player.vimeo.com/external/371433846.hd.mp4?s=c6c1b8e3e8e7e0e3e3e3e3e3e3e3e3e3e3e3e3e3&profile_id=175"
-            type="video/mp4"
-          />
+          <source src="https://cdn.coverr.co/videos/coverr-luxury-car-driving-4607/1080p.mp4" type="video/mp4" />
+          <source src="https://cdn.coverr.co/videos/coverr-driving-a-car-6142/1080p.mp4" type="video/mp4" />
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-luxury-car-interior-41533-large.mp4" type="video/mp4" />
         </video>
         
         <motion.div 
