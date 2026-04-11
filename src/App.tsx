@@ -123,11 +123,21 @@ function App() {
   }
 
   if (showAdmin && isOwner) {
-    return <AdminDashboard onBackToSite={() => setShowAdmin(false)} />
+    return (
+      <>
+        <Toaster position="top-right" richColors />
+        <AdminDashboard onBackToSite={() => setShowAdmin(false)} />
+      </>
+    )
   }
 
   if (showCustomerPortal) {
-    return <CustomerPortal onBack={() => setShowCustomerPortal(false)} />
+    return (
+      <>
+        <Toaster position="top-right" richColors />
+        <CustomerPortal onBack={() => setShowCustomerPortal(false)} />
+      </>
+    )
   }
 
   return (
