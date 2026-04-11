@@ -3,6 +3,7 @@ import { Vehicle } from '@/types'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { Users, Gear, GasPump, Suitcase, Star, Lightning, CubeTransparent } from '@phosphor-icons/react'
 import { motion } from 'framer-motion'
 import { Vehicle360Viewer } from './Vehicle360Viewer'
@@ -17,7 +18,7 @@ export function VehicleCard({ vehicle, onSelect, index }: VehicleCardProps) {
   const [show360, setShow360] = useState(false)
 
   return (
-    <>
+    <TooltipProvider>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -25,19 +26,52 @@ export function VehicleCard({ vehicle, onSelect, index }: VehicleCardProps) {
         whileHover={{ y: -8 }}
       >
         <Card className="overflow-hidden group hover:shadow-2xl transition-all duration-500 border-2 hover:border-accent/50 relative bg-card/50 backdrop-blur-sm">
-          {vehicle.premium && (
-            <motion.div
-              initial={{ x: 100 }}
-              animate={{ x: 0 }}
-              transition={{ delay: index * 0.05 + 0.2 }}
-              className="absolute top-4 right-4 z-10"
-            >
-              <Badge className="bg-gradient-to-r from-accent via-accent/80 to-primary text-white shadow-lg animate-pulse-glow">
-                <Lightning size={14} weight="fill" className="mr-1" />
-                Premium
-              </Badge>
-            </motion.div>
-          )}
+          <div className="absolute top-4 left-4 right-4 z-10 flex items-start justify-between">
+            {vehicle.premium && (
+              <motion.div
+                initial={{ x: -100 }}
+                animate={{ x: 0 }}
+                transition={{ delay: index * 0.05 + 0.2 }}
+              >
+                <Badge className="bg-gradient-to-r from-accent via-accent/80 to-primary text-white shadow-lg animate-pulse-glow">
+                  <Lightning size={14} weight="fill" className="mr-1" />
+                  Premium
+                </Badge>
+              </motion.div>
+            )}
+            {!vehicle.premium && <div />}
+            
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <motion.div
+                  initial={{ x: 100, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: index * 0.05 + 0.3 }}
+                >
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setShow360(true)
+                    }}
+                    className="rounded-full gap-1.5 bg-black/70 backdrop-blur-md hover:bg-black/90 text-white border-white/20 shadow-xl hover:scale-105 transition-all"
+                  >
+                    <motion.div
+                      animate={{ rotateY: [0, 360] }}
+                      transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                    >
+                      <CubeTransparent size={18} weight="bold" />
+                    </motion.div>
+                    <span className="font-semibold">360° View</span>
+                  </Button>
+                </motion.div>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Explore the interior - drag to rotate!</p>
+              </TooltipContent>
+            </Tooltip>
+          </div>
           
           <div className="aspect-[16/10] overflow-hidden bg-muted relative">
             <motion.img
@@ -58,18 +92,6 @@ export function VehicleCard({ vehicle, onSelect, index }: VehicleCardProps) {
                 <div className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-xs font-semibold text-primary">
                   Available Now
                 </div>
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    setShow360(true)
-                  }}
-                  className="rounded-full gap-1 bg-white/90 backdrop-blur-sm hover:bg-white text-primary"
-                >
-                  <CubeTransparent size={16} weight="bold" />
-                  360° View
-                </Button>
               </div>
             </motion.div>
           </div>
@@ -150,6 +172,6 @@ export function VehicleCard({ vehicle, onSelect, index }: VehicleCardProps) {
       vehicleId={vehicle.id}
       vehicleCategory={vehicle.category}
     />
-  </>
+  </TooltipProvider>
   )
 }
