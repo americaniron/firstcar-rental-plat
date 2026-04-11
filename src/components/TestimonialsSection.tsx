@@ -1,9 +1,19 @@
 import { Card } from '@/components/ui/card'
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
 import { Star } from '@phosphor-icons/react'
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef } from 'react'
 
 export function TestimonialsSection() {
+  const sectionRef = useRef<HTMLElement>(null)
+  
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"]
+  })
+
+  const titleY = useTransform(scrollYProgress, [0, 1], ["0px", "-50px"])
+  const statsY = useTransform(scrollYProgress, [0, 1], ["0px", "30px"])
   const testimonials = [
     {
       name: 'Sarah Mitchell',
@@ -36,9 +46,12 @@ export function TestimonialsSection() {
   ]
 
   return (
-    <section id="testimonials" className="py-24 bg-background">
+    <section ref={sectionRef} id="testimonials" className="py-24 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <motion.div 
+          className="text-center mb-16"
+          style={{ y: titleY }}
+        >
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -51,7 +64,7 @@ export function TestimonialsSection() {
               See why discerning travelers choose FirstCar for their premium rental needs
             </p>
           </motion.div>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {testimonials.map((testimonial, index) => (
@@ -95,6 +108,7 @@ export function TestimonialsSection() {
           viewport={{ once: true }}
           transition={{ delay: 0.4 }}
           className="mt-12 text-center"
+          style={{ y: statsY }}
         >
           <div className="inline-flex items-center gap-8 p-6 rounded-2xl bg-gradient-to-r from-primary/5 to-accent/5 border border-primary/10">
             <div>

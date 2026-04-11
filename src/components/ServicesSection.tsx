@@ -1,8 +1,19 @@
 import { Card } from '@/components/ui/card'
 import { Airplane, Clock, Briefcase, User } from '@phosphor-icons/react'
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef } from 'react'
 
 export function ServicesSection() {
+  const sectionRef = useRef<HTMLElement>(null)
+  
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"]
+  })
+
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"])
+  const orb1Y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"])
+  const orb2Y = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"])
   const services = [
     {
       icon: Airplane,
@@ -31,11 +42,20 @@ export function ServicesSection() {
   ]
 
   return (
-    <section id="services" className="relative py-24 bg-gradient-to-b from-background via-muted/20 to-background overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-      </div>
+    <section ref={sectionRef} id="services" className="relative py-24 bg-gradient-to-b from-background via-muted/20 to-background overflow-hidden">
+      <motion.div 
+        className="absolute inset-0 pointer-events-none"
+        style={{ y: backgroundY }}
+      >
+        <motion.div 
+          className="absolute top-0 left-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl"
+          style={{ y: orb1Y }}
+        />
+        <motion.div 
+          className="absolute bottom-0 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl"
+          style={{ y: orb2Y }}
+        />
+      </motion.div>
       
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">

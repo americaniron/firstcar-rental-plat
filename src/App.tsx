@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo, useEffect, useRef } from 'react'
 import { Toaster } from 'sonner'
 import { Navigation } from './components/Navigation'
 import { HeroSection } from './components/HeroSection'
@@ -25,7 +25,7 @@ import { Label } from './components/ui/label'
 import { Separator } from './components/ui/separator'
 import { Badge } from './components/ui/badge'
 import { Check, GearSix } from '@phosphor-icons/react'
-import { motion } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { toast } from 'sonner'
 
 function App() {
@@ -35,6 +35,15 @@ function App() {
   const [bookingDialogOpen, setBookingDialogOpen] = useState(false)
   const [showAdmin, setShowAdmin] = useState(false)
   const [isOwner, setIsOwner] = useState(false)
+  
+  const fleetSectionRef = useRef<HTMLElement>(null)
+  
+  const { scrollYProgress } = useScroll({
+    target: fleetSectionRef,
+    offset: ["start end", "end start"]
+  })
+
+  const fleetTitleY = useTransform(scrollYProgress, [0, 1], ["0px", "-30px"])
   
   const [insurance, setInsurance] = useState(false)
   const [gps, setGps] = useState(false)
@@ -119,9 +128,27 @@ function App() {
       
       <HeroSection onSearch={handleSearch} />
 
-      <section id="fleet" className="py-24 bg-background">
+      <section ref={fleetSectionRef} id="fleet" className="py-24 bg-background relative overflow-hidden">
+        <motion.div 
+          className="absolute top-20 right-0 w-[400px] h-[400px] bg-accent/5 rounded-full blur-3xl pointer-events-none"
+          style={{ 
+            y: useTransform(scrollYProgress, [0, 1], ["0px", "100px"]),
+            opacity: useTransform(scrollYProgress, [0, 0.5, 1], [0, 0.5, 0])
+          }}
+        />
+        <motion.div 
+          className="absolute bottom-20 left-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-3xl pointer-events-none"
+          style={{ 
+            y: useTransform(scrollYProgress, [0, 1], ["0px", "-80px"]),
+            opacity: useTransform(scrollYProgress, [0, 0.5, 1], [0, 0.5, 0])
+          }}
+        />
+        
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
+          <motion.div 
+            className="text-center mb-12"
+            style={{ y: fleetTitleY }}
+          >
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -134,7 +161,7 @@ function App() {
                 Discover our collection of meticulously maintained luxury vehicles
               </p>
             </motion.div>
-          </div>
+          </motion.div>
 
           <Tabs value={selectedCategory} onValueChange={setSelectedCategory} className="mb-12">
             <TabsList className="grid w-full grid-cols-2 md:grid-cols-5 h-auto gap-2">

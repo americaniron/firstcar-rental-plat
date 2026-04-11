@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { ArrowRight, Lightning, Shield, Users, Play, Pause } from '@phosphor-icons/react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { BookingWidget } from './BookingWidget'
 import { BookingFormData } from '@/types'
 import { useState, useRef, useEffect } from 'react'
@@ -13,6 +13,17 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
   const [isVideoPlaying, setIsVideoPlaying] = useState(true)
   const [isVideoLoaded, setIsVideoLoaded] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const sectionRef = useRef<HTMLElement>(null)
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"]
+  })
+
+  const videoY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"])
+  const overlayOpacity = useTransform(scrollYProgress, [0, 1], [0.7, 0.95])
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"])
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
 
   useEffect(() => {
     if (videoRef.current) {
@@ -34,8 +45,11 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
   }
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 z-0">
+    <section ref={sectionRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <motion.div 
+        className="absolute inset-0 z-0"
+        style={{ y: videoY }}
+      >
         <video
           ref={videoRef}
           autoPlay
@@ -55,11 +69,14 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
           />
         </video>
         
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/80 via-primary/70 to-secondary/80" />
+        <motion.div 
+          className="absolute inset-0 bg-gradient-to-br from-primary/80 via-primary/70 to-secondary/80"
+          style={{ opacity: overlayOpacity }}
+        />
         
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(114,190,203,0.15),transparent_50%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(114,190,203,0.15),transparent_50%)]" />
-      </div>
+      </motion.div>
 
       <AnimatePresence>
         {!isVideoLoaded && (
@@ -93,7 +110,10 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
         )}
       </motion.button>
 
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+      <motion.div 
+        className="absolute inset-0 z-0 overflow-hidden pointer-events-none"
+        style={{ y: useTransform(scrollYProgress, [0, 1], ["0%", "20%"]) }}
+      >
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -114,9 +134,12 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/10 rounded-full blur-3xl animate-float"
           style={{ animationDelay: '4s' }}
         />
-      </div>
+      </motion.div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 w-full">
+      <motion.div 
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 w-full"
+        style={{ y: contentY, opacity: contentOpacity }}
+      >
         <div className="text-center mb-12">
           <motion.div
             initial={{ y: -20, opacity: 0 }}
@@ -212,7 +235,7 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
             <ArrowRight size={16} weight="bold" className="ml-2" />
           </Button>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   )
 }
