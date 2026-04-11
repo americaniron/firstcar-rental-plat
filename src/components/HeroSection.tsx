@@ -23,6 +23,7 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
   const overlayOpacity = useTransform(scrollYProgress, [0, 1], [0.7, 0.95])
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"])
   const contentOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0])
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"])
 
   useEffect(() => {
     const video = videoRef.current
@@ -122,7 +123,7 @@ export function HeroSection({ onSearch }: HeroSectionProps) {
 
       <motion.div 
         className="absolute inset-0 z-0 overflow-hidden pointer-events-none"
-        style={{ y: useTransform(scrollYProgress, [0, 1], ["0%", "20%"]) }}
+        style={{ y: backgroundY }}
       >
         <motion.div
           initial={{ opacity: 0 }}
