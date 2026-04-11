@@ -1,0 +1,129 @@
+import { Button } from '@/components/ui/button'
+import { ArrowRight, Lightning, Shield, Users } from '@phosphor-icons/react'
+import { motion } from 'framer-motion'
+import { BookingWidget } from './BookingWidget'
+import { BookingFormData } from '@/types'
+
+interface HeroSectionProps {
+  onSearch: (data: BookingFormData) => void
+}
+
+export function HeroSection({ onSearch }: HeroSectionProps) {
+  return (
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <div
+        className="absolute inset-0 z-0"
+        style={{
+          backgroundImage: 'url(https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920&q=80)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-primary/85 to-secondary/90" />
+      </div>
+
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <div className="absolute top-1/4 -left-20 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-float" />
+        <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 w-full">
+        <div className="text-center mb-12">
+          <motion.div
+            initial={{ y: -20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-6"
+          >
+            <Lightning size={20} weight="fill" className="text-accent" />
+            <span className="text-sm font-medium text-white">Premium Luxury Fleet</span>
+          </motion.div>
+
+          <motion.h1
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.1 }}
+            className="font-['Outfit'] text-5xl md:text-7xl font-bold text-white mb-6 leading-tight"
+          >
+            Experience Luxury
+            <br />
+            <span className="bg-gradient-to-r from-accent via-white to-accent bg-clip-text text-transparent animate-gradient">
+              On Every Journey
+            </span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="text-xl text-white/90 max-w-2xl mx-auto mb-8"
+          >
+            Premium vehicles, effortless booking, and unmatched service.
+            Your perfect drive awaits.
+          </motion.p>
+
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.3 }}
+            className="flex items-center justify-center gap-6 mb-16"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center">
+                <Shield size={24} weight="bold" className="text-accent" />
+              </div>
+              <div className="text-left">
+                <div className="text-2xl font-bold text-white">100%</div>
+                <div className="text-sm text-white/80">Insured</div>
+              </div>
+            </div>
+
+            <div className="w-px h-12 bg-white/20" />
+
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center">
+                <Users size={24} weight="bold" className="text-accent" />
+              </div>
+              <div className="text-left">
+                <div className="text-2xl font-bold text-white">50K+</div>
+                <div className="text-sm text-white/80">Happy Clients</div>
+              </div>
+            </div>
+
+            <div className="w-px h-12 bg-white/20" />
+
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center">
+                <Lightning size={24} weight="bold" className="text-accent" />
+              </div>
+              <div className="text-left">
+                <div className="text-2xl font-bold text-white">24/7</div>
+                <div className="text-sm text-white/80">Support</div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        <BookingWidget onSearch={onSearch} />
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+          className="text-center mt-8"
+        >
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-white hover:text-accent hover:bg-white/10"
+            onClick={() => {
+              document.getElementById('fleet')?.scrollIntoView({ behavior: 'smooth' })
+            }}
+          >
+            View Our Fleet
+            <ArrowRight size={16} weight="bold" className="ml-2" />
+          </Button>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
