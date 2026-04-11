@@ -39,15 +39,6 @@ function App() {
   const [showCustomerPortal, setShowCustomerPortal] = useState(false)
   const [isOwner, setIsOwner] = useState(false)
   
-  const fleetSectionRef = useRef<HTMLElement>(null)
-  
-  const { scrollYProgress } = useScroll({
-    target: fleetSectionRef,
-    offset: ["start end", "end start"]
-  })
-
-  const fleetTitleY = useTransform(scrollYProgress, [0, 1], ["0px", "-30px"])
-  
   const [insurance, setInsurance] = useState(false)
   const [gps, setGps] = useState(false)
   const [childSeat, setChildSeat] = useState(false)
@@ -58,6 +49,15 @@ function App() {
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [licenseNumber, setLicenseNumber] = useState('')
+  
+  const fleetSectionRef = useRef<HTMLElement>(null)
+  
+  const { scrollYProgress } = useScroll({
+    target: fleetSectionRef,
+    offset: ["start end", "end start"]
+  })
+
+  const fleetTitleY = useTransform(scrollYProgress, [0, 1], ["0px", "-30px"])
 
   useEffect(() => {
     const checkUser = async () => {
