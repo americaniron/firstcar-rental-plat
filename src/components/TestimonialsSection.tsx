@@ -16,31 +16,31 @@ export function TestimonialsSection() {
   const statsY = useTransform(scrollYProgress, [0, 1], ["0px", "30px"])
   const testimonials = [
     {
-      name: 'Sarah Mitchell',
-      role: 'CEO, TechStart Inc',
-      avatar: 'https://i.pravatar.cc/150?img=5',
-      content: 'Exceptional service from start to finish. The vehicle was immaculate and the booking process was seamless. FirstCar has become our go-to for all corporate travel.',
-      rating: 5
-    },
-    {
-      name: 'James Rodriguez',
-      role: 'Marketing Director',
+      name: 'Ahmed Hassan',
+      role: 'CEO, Cairo Tech Solutions',
       avatar: 'https://i.pravatar.cc/150?img=12',
-      content: 'Premium quality vehicles and outstanding customer support. The chauffeur service exceeded all expectations. Highly recommend for business travel.',
+      content: 'Exceptional service from start to finish. The vehicle was immaculate and the booking process was seamless. FirstCar has become our go-to for all corporate travel in Cairo.',
       rating: 5
     },
     {
-      name: 'Emma Chen',
-      role: 'Travel Blogger',
-      avatar: 'https://i.pravatar.cc/150?img=45',
-      content: 'Rented a Tesla Model S for a week-long trip. The car was perfect, and the entire process was incredibly smooth. Will definitely use again!',
+      name: 'Fatima El-Sayed',
+      role: 'Marketing Director, Nile Ventures',
+      avatar: 'https://i.pravatar.cc/150?img=5',
+      content: 'Premium quality vehicles and outstanding customer support. The chauffeur service from Cairo Airport to Maadi exceeded all expectations. Highly recommend for business travel.',
       rating: 5
     },
     {
-      name: 'Michael Thompson',
-      role: 'Investment Banker',
+      name: 'Omar Khalil',
+      role: 'Travel Influencer',
       avatar: 'https://i.pravatar.cc/150?img=33',
-      content: 'The level of professionalism and attention to detail is remarkable. Airport pickup was flawless, and the Mercedes S-Class was pristine.',
+      content: 'Rented a Mercedes S-Class for exploring Cairo and the pyramids. The car was perfect, and the entire process was incredibly smooth. Will definitely use again for my Egypt trips!',
+      rating: 5
+    },
+    {
+      name: 'Layla Mansour',
+      role: 'Investment Banker, MENA Capital',
+      avatar: 'https://i.pravatar.cc/150?img=45',
+      content: 'The level of professionalism and attention to detail is remarkable. Airport pickup at Cairo International was flawless, and the BMW 7-Series was pristine. Best rental experience in Egypt.',
       rating: 5
     }
   ]
